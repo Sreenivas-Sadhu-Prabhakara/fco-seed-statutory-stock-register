@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>FCO &amp; Seed Statutory Stock Register · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Fertilizer &amp; Seed Stock Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agri inputs · India</p>
+    <h1>Fertilizer and seed stock register, ready for inspection</h1>
+    <p class="lede">Every bag and packet in and out, by batch and lot, tied to the O-form or principal certificate it was bought under and the date it may be sold until. The book always balances, and every page prints in stock-book columns.</p>
+    <div class="who">
+      <span class="pill">FCO-registered fertilizer dealers and licensed seed dealers</span>
+      <span class="pill reg">Fertilizer (Control) Order, 1985 · Seeds Act, 1966 · Seeds (Control) Order, 1983</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="inspect" aria-pressed="true">Inspection check</button>
+    <button type="button" data-tab="entry" aria-pressed="false">Enter stock in / out</button>
+    <button type="button" data-tab="register" aria-pressed="false">Stock register</button>
+    <button type="button" data-tab="board" aria-pressed="false">Stock &amp; price board</button>
+    <button type="button" data-tab="abstract" aria-pressed="false">Monthly abstract</button>
+    <button type="button" data-tab="verify" aria-pressed="false">Physical verification</button>
+    <button type="button" data-tab="masters" aria-pressed="false">Products &amp; certificates</button>
+    <button type="button" data-tab="dealer" aria-pressed="false">Dealer &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- inspection -->
+  <section class="card panel" id="panel-inspect">
+    <h2>If an inspector walked in today</h2>
+    <div class="row2 narrow">
+      <div class="field">
+        <label for="inspect-asof">As of</label>
+        <div class="inp"><input type="date" id="inspect-asof"></div>
+      </div>
+    </div>
+    <div id="inspect-body"></div>
+    <p class="note">This reads your book and nothing else. Stock that was never entered, or a date typed wrongly, cannot show up here. An "objection" is something the book itself shows to be out of order; a "warning" is a gap worth closing. Neither is a legal finding.</p>
+  </section>
+
+  <!-- entry -->
+  <section class="card panel" id="panel-entry" hidden>
+    <h2>Enter a movement</h2>
+    <nav class="seg" aria-label="Direction">
+      <button type="button" data-dir="in" aria-pressed="true">Stock in</button>
+      <button type="button" data-dir="out" aria-pressed="false">Stock out</button>
+    </nav>
+
+    <form id="in-form" autocomplete="off">
+      <h3 class="sub">Stock in — receipt, sales return or excess</h3>
+      <div class="row3">
+        <div class="field"><label for="in-type">Type</label><select id="in-type"></select></div>
+        <div class="field"><label for="in-product">Product</label><select id="in-product" required></select></div>
+        <div class="field"><label for="in-lot">Lot / batch</label><select id="in-lot"></select></div>
+      </div>
+      <fieldset id="in-newlot" class="newlot">
+        <legend>New lot, as printed on the bag or tag</legend>
+        <div class="row3">
+          <div class="field"><label for="nl-lotno">Lot / batch no.</label><div class="inp"><input type="text" id="nl-lotno"></div></div>
+          <div class="field"><label for="nl-source">Bought under <span class="hint">O-form or principal certificate</span></label><select id="nl-source"></select></div>
+          <div class="field"><label for="nl-mfg">Manufactured / packed</label><div class="inp"><input type="date" id="nl-mfg"></div></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="nl-test">Date of test <span class="hint">seed tag</span></label><div class="inp"><input type="date" id="nl-test"></div></div>
+          <div class="field"><label for="nl-expiry">Valid up to / expiry <span class="hint">leave empty if none printed</span></label><div class="inp"><input type="date" id="nl-expiry"></div></div>
+          <div class="field"><label for="nl-notes">Lot notes</label><div class="inp"><input type="text" id="nl-notes" placeholder="germination 85% on tag"></div></div>
+        </div>
+      </fieldset>
+      <div class="row3">
+        <div class="field"><label for="in-date">Date received</label><div class="inp"><input type="date" id="in-date" required></div></div>
+        <div class="field"><label for="in-qty">Quantity <span class="hint" id="in-unit"></span></label><div class="inp"><input type="text" inputmode="decimal" id="in-qty" required placeholder="100"></div></div>
+        <div class="field"><label for="in-rate">Purchase rate per unit, ₹ <span class="hint">optional</span></label><div class="inp"><input type="text" inputmode="decimal" id="in-rate"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="in-party">Received from</label><div class="inp"><input type="text" id="in-party"></div></div>
+        <div class="field"><label for="in-doc">Invoice no.</label><div class="inp"><input type="text" id="in-doc"></div></div>
+        <div class="field"><label for="in-docdate">Invoice date</label><div class="inp"><input type="date" id="in-docdate"></div></div>
+      </div>
+      <div class="field"><label for="in-remarks">Remarks</label><div class="inp"><input type="text" id="in-remarks"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Book it in</button></div>
+    </form>
+
+    <form id="out-form" autocomplete="off" hidden>
+      <h3 class="sub">Stock out — sale, return, transfer, write-off or shortage</h3>
+      <div class="row3">
+        <div class="field"><label for="out-type">Type</label><select id="out-type"></select></div>
+        <div class="field"><label for="out-product">Product</label><select id="out-product" required></select></div>
+        <div class="field"><label for="out-lot">Lot / batch <span class="hint">or let it pick, first-expiry-first</span></label><select id="out-lot"></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="out-date">Date</label><div class="inp"><input type="date" id="out-date" required></div></div>
+        <div class="field"><label for="out-qty">Quantity <span class="hint" id="out-unit"></span></label><div class="inp"><input type="text" inputmode="decimal" id="out-qty" required></div></div>
+        <div class="field"><label for="out-rate">Rate per unit, ₹</label><div class="inp"><input type="text" inputmode="decimal" id="out-rate"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="out-party">Issued to <span class="hint">purchaser's name</span></label><div class="inp"><input type="text" id="out-party"></div></div>
+        <div class="field"><label for="out-place">Village / address</label><div class="inp"><input type="text" id="out-place"></div></div>
+        <div class="field"><label for="out-doc">Cash / credit memo no.</label><div class="inp"><input type="text" id="out-doc"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="out-docdate">Memo date</label><div class="inp"><input type="date" id="out-docdate"></div></div>
+        <div class="field"><label for="out-remarks">Remarks</label><div class="inp"><input type="text" id="out-remarks"></div></div>
+      </div>
+      <div id="out-preview" class="preview"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="out-check">Which lots will it take?</button>
+        <button class="btn primary" type="submit">Book it out</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- register -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>Stock register</h2>
+    <div class="row3 controls">
+      <div class="field"><label for="reg-product">Product</label><select id="reg-product"></select></div>
+      <div class="field"><label for="reg-from">From <span class="hint">empty for the start</span></label><div class="inp"><input type="date" id="reg-from"></div></div>
+      <div class="field"><label for="reg-to">To <span class="hint">empty for the end</span></label><div class="inp"><input type="date" id="reg-to"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" data-print>Print this page</button>
+      <a class="btn ghost" id="reg-csv" href="api/register.csv">Download CSV</a>
+    </div>
+    <div id="reg-body"></div>
+  </section>
+
+  <!-- board -->
+  <section class="card panel" id="panel-board" hidden>
+    <h2>Stock position and price board</h2>
+    <div class="row2 controls">
+      <div class="field"><label for="board-asof">As of <span class="hint">close of the day</span></label><div class="inp"><input type="date" id="board-asof"></div></div>
+      <div class="field"><label for="board-kind">Register</label><select id="board-kind"><option value="">Both</option><option value="fertilizer">Fertilizer</option><option value="seed">Seed</option></select></div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-print>Print the board</button></div>
+    <div id="board-body"></div>
+  </section>
+
+  <!-- abstract -->
+  <section class="card panel" id="panel-abstract" hidden>
+    <h2>Monthly abstract</h2>
+    <div class="row2 controls">
+      <div class="field"><label for="abs-month">Month</label><div class="inp"><input type="month" id="abs-month"></div></div>
+      <div class="field"><label for="abs-kind">Register</label><select id="abs-kind"><option value="">Both</option><option value="fertilizer">Fertilizer</option><option value="seed">Seed</option></select></div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-print>Print the abstract</button></div>
+    <div id="abs-body"></div>
+    <p class="note hint">Opening, received, sold, other movements and closing per product for the month — the figures a monthly stock statement asks for. The format your agriculture office prescribes may differ; check current rules.</p>
+  </section>
+
+  <!-- verification -->
+  <section class="card panel" id="panel-verify" hidden>
+    <h2>Physical verification</h2>
+    <p class="hint">Count what is on the shelf, lot by lot. The tool compares the count with the book and, if you choose, books each difference as an excess or a shortage on the day so the book matches the godown.</p>
+    <div class="row2 controls">
+      <div class="field"><label for="ver-asof">Verification date</label><div class="inp"><input type="date" id="ver-asof"></div></div>
+      <div class="field"><label for="ver-remarks">Remarks on adjustments</label><div class="inp"><input type="text" id="ver-remarks" placeholder="Physical verification"></div></div>
+    </div>
+    <div id="ver-body"></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="ver-compare">Compare with the book</button>
+      <button class="btn primary" type="button" id="ver-apply">Book the differences</button>
+    </div>
+    <div id="ver-result"></div>
+  </section>
+
+  <!-- masters -->
+  <section class="card panel" id="panel-masters" hidden>
+    <h2>Products</h2>
+    <form id="prod-form" autocomplete="off">
+      <input type="hidden" id="pr-id">
+      <div class="row3">
+        <div class="field"><label for="pr-kind">Register</label><select id="pr-kind"><option value="fertilizer">Fertilizer</option><option value="seed">Seed</option></select></div>
+        <div class="field"><label for="pr-name">Fertilizer / crop</label><div class="inp"><input type="text" id="pr-name" required placeholder="Urea, DAP, Paddy"></div></div>
+        <div class="field"><label for="pr-grade">Grade / variety</label><div class="inp"><input type="text" id="pr-grade" placeholder="46-0-0, MTU 1010"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="pr-maker">Manufacturer / producer</label><div class="inp"><input type="text" id="pr-maker"></div></div>
+        <div class="field"><label for="pr-class">Seed class <span class="hint">as on the tag</span></label><div class="inp"><input type="text" id="pr-class" placeholder="Certified, Truthfully labelled"></div></div>
+        <div class="field"><label for="pr-unit">Counted in</label><div class="inp"><input type="text" id="pr-unit" required placeholder="bag (45 kg), kg, packet (1 kg)"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="pr-rate">Selling rate per unit, ₹ <span class="hint">for the price board</span></label><div class="inp"><input type="text" inputmode="decimal" id="pr-rate"></div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save product</button>
+        <button class="btn ghost" type="button" id="pr-clear">New product</button>
+      </div>
+    </form>
+    <div class="tablewrap"><table class="breakdown board" id="prod-table"></table></div>
+
+    <h2 class="gap2">Source certificates</h2>
+    <p class="hint">The O-form (certificate of source) from each fertilizer manufacturer or importer, and the principal certificate from each seed producer, that you buy under.</p>
+    <form id="src-form" autocomplete="off">
+      <input type="hidden" id="sr-id">
+      <div class="row3">
+        <div class="field"><label for="sr-kind">Register</label><select id="sr-kind"><option value="fertilizer">Fertilizer (O-form)</option><option value="seed">Seed (principal certificate)</option></select></div>
+        <div class="field"><label for="sr-principal">Principal</label><div class="inp"><input type="text" id="sr-principal" required></div></div>
+        <div class="field"><label for="sr-cert">Certificate no.</label><div class="inp"><input type="text" id="sr-cert"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="sr-from">Valid from</label><div class="inp"><input type="date" id="sr-from"></div></div>
+        <div class="field"><label for="sr-to">Valid to <span class="hint">empty if none written</span></label><div class="inp"><input type="date" id="sr-to"></div></div>
+        <div class="field"><label for="sr-notes">Notes</label><div class="inp"><input type="text" id="sr-notes"></div></div>
+      </div>
+      <fieldset class="newlot"><legend>Products the certificate names</legend><div class="toggles" id="sr-products"></div></fieldset>
+      <div class="toggles"><label for="sr-endorsed"><input type="checkbox" id="sr-endorsed"> Entered on my dealer licence</label></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save certificate</button>
+        <button class="btn ghost" type="button" id="sr-clear">New certificate</button>
+      </div>
+    </form>
+    <div class="tablewrap"><table class="breakdown board" id="src-table"></table></div>
+
+    <h2 class="gap2">Lots</h2>
+    <p class="hint">Lots open with their first receipt. Correct a lot's dates or certificate here; a new expiry that would make an earlier sale a sale of expired stock is refused.</p>
+    <form id="lot-form" autocomplete="off" hidden>
+      <input type="hidden" id="lt-id"><input type="hidden" id="lt-product">
+      <div class="row3">
+        <div class="field"><label for="lt-lotno">Lot / batch no.</label><div class="inp"><input type="text" id="lt-lotno"></div></div>
+        <div class="field"><label for="lt-source">Bought under</label><select id="lt-source"></select></div>
+        <div class="field"><label for="lt-mfg">Manufactured</label><div class="inp"><input type="date" id="lt-mfg"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="lt-test">Date of test</label><div class="inp"><input type="date" id="lt-test"></div></div>
+        <div class="field"><label for="lt-expiry">Valid up to</label><div class="inp"><input type="date" id="lt-expiry"></div></div>
+        <div class="field"><label for="lt-notes">Notes</label><div class="inp"><input type="text" id="lt-notes"></div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save lot</button>
+        <button class="btn ghost" type="button" id="lt-cancel">Cancel</button>
+      </div>
+    </form>
+    <div class="tablewrap"><table class="breakdown board" id="lot-table"></table></div>
+  </section>
+
+  <!-- dealer -->
+  <section class="card panel" id="panel-dealer" hidden>
+    <h2>Dealer details</h2>
+    <form id="biz-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="bz-name">Shop name</label><div class="inp"><input type="text" id="bz-name"></div></div>
+        <div class="field"><label for="bz-address">Address</label><div class="inp"><input type="text" id="bz-address"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bz-fno">Fertilizer dealer registration / authorisation no.</label><div class="inp"><input type="text" id="bz-fno"></div></div>
+        <div class="field"><label for="bz-fto">Valid to</label><div class="inp"><input type="date" id="bz-fto"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bz-sno">Seed dealer licence no.</label><div class="inp"><input type="text" id="bz-sno"></div></div>
+        <div class="field"><label for="bz-sto">Valid to</label><div class="inp"><input type="date" id="bz-sto"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save dealer details</button></div>
+    </form>
+
+    <h2 class="gap2">Warning windows</h2>
+    <form id="set-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="st-expiry">Warn about lot expiry, days ahead</label><div class="inp"><input type="number" id="st-expiry" min="1" max="365"></div></div>
+        <div class="field"><label for="st-cert">Warn about licence and certificate expiry, days ahead</label><div class="inp"><input type="number" id="st-cert" min="1" max="365"></div></div>
+      </div>
+      <p class="hint">30 days for both is this tool's own default, not a rule.</p>
+      <div class="btnrow"><button class="btn primary" type="submit">Save windows</button></div>
+    </form>
+
+    <h2 class="gap2">Your data</h2>
+    <p class="hint">Everything is in one JSON file on this machine: <code id="data-file-full"></code>. Copy that file to back it up. Nothing is sent anywhere.</p>
+    <div class="btnrow"><a class="btn ghost" href="api/book.csv">Download every entry as CSV</a></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

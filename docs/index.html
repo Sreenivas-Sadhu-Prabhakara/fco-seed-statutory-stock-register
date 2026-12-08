@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>FCO &amp; Seed Statutory Stock Register · Open MSME</title>
+<meta name="description" content="A free, single-binary stock register for fertilizer and seed dealers in India: batch and lot, O-form and principal certificate, expiry, first-expiry-first sales, and an inspection-ready printed register.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Fertilizer &amp; Seed Stock Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agri inputs · India</p>
+    <h1>Fertilizer and seed stock register, ready for inspection</h1>
+    <p class="lede">A fertilizer or seed dealer must keep a stock register and have it ready whenever an inspector visits. Most keep it in a paper book that someone fills in at the end of the day, if they remember. This tool keeps the same book by batch and lot. It ties every lot to the certificate it was bought under. It will not let the book go below zero or let expired seed be sold. It prints the pages an inspector expects to see.</p>
+    <div class="who">
+      <span class="pill">FCO-registered fertilizer dealers and licensed seed dealers</span>
+      <span class="pill reg">Fertilizer (Control) Order, 1985 · Seeds Act, 1966 · Seeds (Control) Order, 1983</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is a stock book kept lot by lot. Every receipt opens or adds to a lot: the batch number on the bag, or the lot number on the seed tag. Each lot records the source certificate it came under, its date of test, and the last day it may be sold. Every sale, return, transfer, write-off and stock-count adjustment goes against a lot. From that book the tool produces five things.</p>
+
+    <p><strong>The register page.</strong> One page per product, for any period, in stock-book columns: date, particulars, lot and validity, source certificate, received from or sold to (with village), invoice or memo number and date, opening, received, total, issued, closing, the lot's own balance, rate, amount, remarks, and blank signature and inspector columns. It prints cleanly and downloads as CSV.</p>
+
+    <p><strong>The stock and price board.</strong> Saleable stock and the selling rate for each product on any day. Expired stock is listed separately as not for sale.</p>
+
+    <p><strong>The monthly abstract.</strong> For each product: opening, received, returns in, sold, other issues and closing. These are the figures a monthly stock statement asks for.</p>
+
+    <p><strong>Physical verification.</strong> Count the shelf, type the counts in, and see the difference for each lot. If you confirm, the tool books each difference as an excess or a shortage on that day, all together or not at all.</p>
+
+    <p><strong>The inspection check.</strong> What the book shows an inspector on a given day. It lists objections and warnings separately, and each one comes with the step that puts it right.</p>
+    <ul>
+      <li><strong>Objections</strong> are things the book itself shows to be out of order: expired stock on hand, a receipt with no certificate, a receipt dated outside its certificate's validity, a lapsed licence.</li>
+      <li><strong>Warnings</strong> are gaps worth closing: lots or licences close to expiry, a missing invoice or memo number, a sale with no purchaser named.</li>
+    </ul>
+
+    <h2>The book cannot lie to itself</h2>
+    <p>Three rules are enforced on every entry. All three are tested.</p>
+    <ul>
+      <li><strong>No lot goes below zero, at any point in the book.</strong> A back-dated sale is checked against every later line, not just the balance on its own day. A line that a later balance depends on cannot be deleted.</li>
+      <li><strong>No sale after the last valid day.</strong> The date printed on the tag is still a selling day. The day after it is not. Expired stock can still be returned to the supplier or written off. If you change a lot's expiry so that a sale already in the book becomes a sale of expired stock, the change is refused.</li>
+      <li><strong>Exact arithmetic.</strong> Quantities are held in thousandths of a unit and money in whole paise, so a closing balance never drifts by a fraction of a kilogram after a year of entries.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>A shop holds two lots of certified paddy seed, MTU 1010, counted in kg and sold at ₹48.00 a kg:</p>
+    <ul>
+      <li>Lot <code>LATE-1</code>: 500 kg received on 2 November, valid up to 28 February.</li>
+      <li>Lot <code>EARLY-1</code>: 200 kg received on 3 November, valid up to 20 December.</li>
+    </ul>
+    <p>On 20 November a farmer buys 250 kg on cash memo CM-5. The counter does not pick a lot.</p>
+    <p>Because no lot was picked, the tool sells first-expiry-first. It takes all 200 kg of <code>EARLY-1</code>, then 50 kg of <code>LATE-1</code>, and writes two register lines under the same memo:</p>
+    <pre>Date        Particulars  Lot      Sold to              Memo  Opening  Issued  Closing  Lot bal.  Amount ₹
+2026-11-20  Sale         EARLY-1  Lakshmamma, Hosahalli  CM-5    700     200      500       0     9600.00
+2026-11-20  Sale         LATE-1   Lakshmamma, Hosahalli  CM-5    500      50      450     450     2400.00</pre>
+    <p>The batch that would have expired on the shelf is gone. If the counter had instead tried to sell 9,999 kg, the tool would have refused: <em>only 450 kg of Paddy · MTU 1010 is available to issue on 2026-11-20</em>. Had <code>EARLY-1</code> gone past 20 December unsold, a sale on 21 December would skip it. The inspection check would then show it as an objection, telling you to move it off the sale floor and book it out as a return or a write-off.</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>Fertilizer (Control) Order, 1985</strong>, issued under the <strong>Essential Commodities Act, 1955</strong>. Dealers are registered or authorised under it. Each source the dealer buys from is covered by a certificate of source from the manufacturer or importer, known in the trade as the <em>O-form</em>. The tool records each O-form, its validity, the products it names, and whether it is entered on your registration. It checks every receipt against it.</li>
+      <li><strong>Seeds Act, 1966</strong> and <strong>Seeds Rules, 1968</strong>. Seed is sold with a label or tag that carries its lot number, its date of test and the period it is valid for. The tool records these for each lot and refuses any sale after the "valid up to" date.</li>
+      <li><strong>Seeds (Control) Order, 1983</strong>, also issued under the Essential Commodities Act. Seed dealers are licensed under it, and the principal certificates from the producers they sell for are recorded against the lots.</li>
+    </ul>
+    <p>This page cites <strong>no clause, rule or form numbers</strong>, and the tool asserts none. The exact register columns and the format of the monthly return are set by the orders and by what your state agriculture department prescribes. They differ in detail, so <strong>check current rules</strong> with your agriculture office. The tool prints the columns a paper stock book commonly carries, and the CSV export holds every field if your office wants a different layout.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o fco-seed-statutory-stock-register .
+./fco-seed-statutory-stock-register
+
+# or run it straight from the source directory
+go run .
+
+# a different port or data file
+./fco-seed-statutory-stock-register -addr 127.0.0.1:8132 -data ~/stock-register.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so nothing on your network can reach it unless you change <code>-addr</code>.</p>
+    <p>To start:</p>
+    <ol>
+      <li>Enter your dealer details and licence numbers under <strong>Dealer &amp; data</strong>.</li>
+      <li>Add your products and your O-forms and principal certificates under <strong>Products &amp; certificates</strong>.</li>
+      <li>Enter your opening stock as one receipt per lot, dated the day you start.</li>
+    </ol>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>. The path is printed when the tool starts and shown in the interface. The file is written with owner-only permissions. Each save goes to a temporary file first and is then renamed into place, so an interrupted save cannot damage it. To back it up, copy that one file.</p>
+    <p>The tool makes <strong>no outbound network call of any kind</strong>: no account, no telemetry, no update check, no third-party script or font, and no connection to any government portal.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Batch and lot book</h3><p>Every movement against a lot, with its certificate, date of test and validity.</p></div>
+      <div class="feat"><h3>First-expiry-first</h3><p>Sales that name no lot take the earliest-expiring stock first, splitting across lots under one memo.</p></div>
+      <div class="feat"><h3>No negative stock</h3><p>Checked across the whole book, so a back-dated entry cannot take stock a later sale already used.</p></div>
+      <div class="feat"><h3>Expired stock cannot be sold</h3><p>It can only be returned to the supplier or written off. The inspection check flags any still on hand.</p></div>
+      <div class="feat"><h3>Printed register</h3><p>Stock-book columns with the balance brought forward, and signature and inspector columns. Also downloads as CSV.</p></div>
+      <div class="feat"><h3>Stock and price board</h3><p>Saleable stock and the selling rate for each product on any day, ready to print and display.</p></div>
+      <div class="feat"><h3>Monthly abstract</h3><p>Opening, received, sold, other movements and closing for each product.</p></div>
+      <div class="feat"><h3>Physical verification</h3><p>Count against book, with differences booked as excess or shortage, all together or not at all.</p></div>
+    </div>
+
+    <h2>Where we stopped short</h2>
+    <details class="assumptions">
+      <summary>What it does not do, and why</summary>
+      <ul>
+        <li><strong>No clause, rule or form numbers, and no seed validity period are built in.</strong> You type the "valid up to" date from the tag, because that printed date is what applies to the lot. The tool assumes no period.</li>
+        <li><strong>It does not reconcile subsidised fertilizer sales on the point-of-sale device.</strong> That is a separate Open MSME tool, the Fertilizer DBT PoS reconciler.</li>
+        <li><strong>It does not file returns and is not connected to any portal.</strong> The monthly abstract gives you the figures. You copy them into whatever format your office asks for.</li>
+        <li><strong>It does not judge what you may stock.</strong> It cannot tell whether a product is notified or whether a grade meets a standard. It only checks each lot against the certificate you recorded.</li>
+        <li><strong>The warning windows are a convention.</strong> 30 days ahead for lots, licences and certificates, changeable in the tool.</li>
+        <li><strong>No pesticides.</strong> Their licensing is separate and not covered here.</li>
+      </ul>
+    </details>
+
+    <div class="note">
+      <p>This is a record-keeping aid. It is not legal advice and it submits nothing on your behalf. It knows only what you enter: it cannot see a bag that was never booked, and a date typed wrongly stays wrong. Confirm the register format, returns and validity rules with your state agriculture department before relying on them.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
